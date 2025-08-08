@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sakharam Gawade — Portfolio</title>
+  <meta name="description" content="Portfolio of Sakharam Gawade — Research/Applied Scientist (LLMs, Agents, GNNs, Multimodal AI)." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Rounded" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              DEFAULT: '#2563eb', // Material-ish primary
+              on: '#ffffff',
+              surface: '#f8fafc',
+            }
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06)',
+            cardHover: '0 8px 20px rgba(0,0,0,0.10)',
+            appbar: '0 2px 10px rgba(0,0,0,0.06)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    /* Material-style ripple */
+    .ripple { position: relative; overflow: hidden; }
+    .ripple:after { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: 0; }
+    .ripple:active:after { animation: ripple 600ms ease-out; }
+    @keyframes ripple { from { opacity: .25; transform: scale(0); background: currentColor; } to { opacity: 0; transform: scale(2.5); background: currentColor; } }
+    /* Smooth card lift */
+    .lift { transition: transform .2s ease, box-shadow .2s ease; }
+    .lift:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.10); }
+    .material-symbols-rounded { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased dark:bg-slate-900 dark:text-slate-100">
+  <a href="#work" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 bg-brand text-white px-3 py-2 rounded-xl">Skip to content</a>
+
+  <!-- App Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-slate-900/80 shadow-appbar">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-2xl bg-brand text-brand-on grid place-items-center font-semibold">SG</div>
+        <span class="font-semibold tracking-tight">Sakharam Gawade</span>
+      </a>
+      <nav class="ml-auto hidden md:flex items-center gap-4 text-sm">
+        <a class="hover:text-brand" href="#work">Work</a>
+        <a class="hover:text-brand" href="#research">Research</a>
+        <a class="hover:text-brand" href="#about">About</a>
+        <a class="hover:text-brand" href="#contact">Contact</a>
+      </nav>
+      <div class="ml-2 flex items-center gap-2">
+        <button id="themeToggle" class="ripple rounded-xl border border-slate-300 dark:border-slate-700 p-2" aria-label="Toggle dark mode">
+          <span class="material-symbols-rounded">dark_mode</span>
+        </button>
+        <a href="resume.pdf" class="ripple rounded-xl bg-brand text-white px-3 py-2 text-sm" download>
+          <span class="align-middle">Resume</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="relative border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-3xl md:text-5xl font-bold leading-tight">I build agentic AI for the real world.</h1>
+        <p class="mt-4 text-slate-600 dark:text-slate-300 text-lg">Research/Applied Scientist working on LLM agents, tool-graph planning with GNNs, and multimodal screen understanding — optimized for on-device deployment.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#work" class="ripple inline-flex items-center gap-2 rounded-xl bg-brand text-white px-4 py-2">
+            <span class="material-symbols-rounded">play_arrow</span> View work
+          </a>
+          <a href="#contact" class="ripple inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2">
+            <span class="material-symbols-rounded">mail</span> Get in touch
+          </a>
+        </div>
+        <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+          <div class="rounded-2xl p-4 bg-brand-surface dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-slate-500">BLIP pruning</div><div class="text-xl font-semibold">16% ↓</div></div>
+          <div class="rounded-2xl p-4 bg-brand-surface dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-slate-500">ScreenAI FT</div><div class="text-xl font-semibold">1.5×</div></div>
+          <div class="rounded-2xl p-4 bg-brand-surface dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-slate-500">Vision encoder</div><div class="text-xl font-semibold">2×</div></div>
+          <div class="rounded-2xl p-4 bg-brand-surface dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-slate-500">Screen understanding</div><div class="text-xl font-semibold">≥75%</div></div>
+        </div>
+      </div>
+      <aside class="md:justify-self-end">
+        <div class="rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-card lift max-w-md">
+          <div class="text-sm text-slate-500">Focus</div>
+          <ul class="mt-2 space-y-2">
+            <li class="flex items-center gap-2"><span class="material-symbols-rounded text-brand">hub</span> Tool-graph planning with GNNs</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-rounded text-brand">smartphone</span> On-device LLM agents</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-rounded text-brand">image</span> Multimodal screen understanding</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-rounded text-brand">bolt</span> Pruning, KD, efficient inference</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Featured Work -->
+  <section id="work" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex items-end justify-between gap-3">
+      <h2 class="text-2xl md:text-3xl font-semibold">Featured work</h2>
+      <a href="#contact" class="text-sm hover:text-brand">Open to Applied Scientist / Research Engineer roles →</a>
+    </div>
+
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Card 1: Graph-O-Planner -->
+      <article class="rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-card lift">
+        <div class="text-xs uppercase tracking-wide text-slate-500">Multi-agent planning</div>
+        <h3 class="mt-1 font-semibold">Graph-O-Planner</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Graph-augmented tool calling using GNN embeddings over dependency graphs to reduce hallucinations and latency.</p>
+        <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">GNN</li>
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">LLM Agents</li>
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Planning</li>
+        </ul>
+        <div class="mt-4 flex gap-2 text-sm">
+          <a class="ripple inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2" href="#" aria-label="Case study">Case study</a>
+          <a class="ripple inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2" href="#" aria-label="Code">Code</a>
+        </div>
+      </article>
+
+      <!-- Card 2: Screen Understanding -->
+      <article class="rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-card lift">
+        <div class="text-xs uppercase tracking-wide text-slate-500">Multimodal</div>
+        <h3 class="mt-1 font-semibold">Screen Understanding (ScreenAI)</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Multilingual instruction FT + patched vision encoders for text-rich UI images; evaluation with EM/ANLS/SeqMatch.</p>
+        <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">VLM</li>
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Instruction FT</li>
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">OCR/UI</li>
+        </ul>
+        <div class="mt-4 flex gap-2 text-sm">
+          <a class="ripple inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2" href="#" aria-label="Notes">Notes</a>
+        </div>
+      </article>
+
+      <!-- Card 3: DirectorAgent -->
+      <article class="rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-card lift">
+        <div class="text-xs uppercase tracking-wide text-slate-500">Agents</div>
+        <h3 class="mt-1 font-semibold">DirectorAgent (AutoGen)</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Persona-driven dynamic agent creation and turn-aware chat loops; tool-simulated dialogues for data generation.</p>
+        <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">AutoGen</li>
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Data Gen</li>
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Agents</li>
+        </ul>
+        <div class="mt-4 flex gap-2 text-sm">
+          <a class="ripple inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2" href="#" aria-label="Case study">Case study</a>
+        </div>
+      </article>
+
+      <!-- Card 4: KITLM -->
+      <article class="rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-card lift">
+        <div class="text-xs uppercase tracking-wide text-slate-500">Research</div>
+        <h3 class="mt-1 font-semibold">KITLM — Knowledge Infusion for QA</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Retriever-augmented T5 with KG priors; matched T5-large using T5-small + knowledge on domain QA.</p>
+        <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">RAG</li>
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">T5</li>
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">KGs</li>
+        </ul>
+        <div class="mt-4 flex gap-2 text-sm">
+          <a class="ripple inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2" href="#" aria-label="Paper">Paper</a>
+        </div>
+      </article>
+
+      <!-- Card 5: Pruning BLIP -->
+      <article class="rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-card lift">
+        <div class="text-xs uppercase tracking-wide text-slate-500">Efficiency</div>
+        <h3 class="mt-1 font-semibold">BLIP Pruning</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Dependency-graph pruning for on-device; 16% model shrink with ~2% performance drop.</p>
+        <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Pruning</li>
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">On-device</li>
+        </ul>
+        <div class="mt-4 flex gap-2 text-sm">
+          <a class="ripple inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2" href="#" aria-label="Notes">Notes</a>
+        </div>
+      </article>
+
+      <!-- Card 6: Evaluation & Data App -->
+      <article class="rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-card lift">
+        <div class="text-xs uppercase tracking-wide text-slate-500">Data/Eval</div>
+        <h3 class="mt-1 font-semibold">UI Data Builder & Eval</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Android app to capture screenshots + metadata; category-wise metrics (EM, ANLS, SeqMatch) with beam search.</p>
+        <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Android</li>
+          <li class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Eval</li>
+        </ul>
+        <div class="mt-4 flex gap-2 text-sm">
+          <a class="ripple inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2" href="#" aria-label="Notes">Notes</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section id="research" class="border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-14">
+      <h2 class="text-2xl md:text-3xl font-semibold">Research & writing</h2>
+      <ul class="mt-6 grid md:grid-cols-2 gap-4">
+        <li class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-card lift">
+          <div class="text-sm text-slate-500">Preprint / ACL 2025 (submitted)</div>
+          <div class="font-medium">Graph-O-Planner: Graph-Based Task Execution for Multi-Agent Planning</div>
+        </li>
+        <li class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-card lift">
+          <div class="text-sm text-slate-500">ICON 2023</div>
+          <div class="font-medium">KITLM: Domain-Specific Knowledge Integration into LMs for QA</div>
+        </li>
+        <li class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-card lift">
+          <div class="text-sm text-slate-500">ICON 2022</div>
+          <div class="font-medium">Knowledge Infusion in LMs for Link Prediction & QA</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="grid md:grid-cols-[auto,1fr] gap-6 items-start">
+      <div class="w-24 h-24 rounded-3xl bg-brand text-white grid place-items-center text-2xl font-semibold select-none">SG</div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-semibold">About</h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-300">I work at the intersection of LLMs, agents, and multimodal perception. My recent focus: graph-structured planning for tool use, robust on-device models (pruning, KD), and scalable data/evaluation for screen understanding.</p>
+        <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+          <li class="px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700">Python</li>
+          <li class="px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700">PyTorch</li>
+          <li class="px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700">PyG</li>
+          <li class="px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700">HuggingFace</li>
+          <li class="px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700">C++</li>
+          <li class="px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700">ONNX</li>
+        </ul>
+        <div class="mt-6 grid sm:grid-cols-2 gap-3 text-sm">
+          <div class="rounded-2xl p-4 bg-brand-surface dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-slate-500">GATE CS</div><div class="text-lg font-semibold">AIR 29 / 101,922</div></div>
+          <div class="rounded-2xl p-4 bg-brand-surface dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-slate-500">Hackathons</div><div class="text-lg font-semibold">1st — Multi-Agent Track (RDI)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section id="contact" class="border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-[1fr,auto] gap-6 items-center">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-semibold">Let’s build something useful.</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Best reached via email. I respond quickly to relevant collaborations and roles.</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button id="copyEmail" class="ripple inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2">
+            <span class="material-symbols-rounded">content_copy</span> <span id="emailText">sakharam.gawade.dev@gmail.com</span>
+          </button>
+          <a class="ripple inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2" href="https://linkedin.com/in/sakharam-gawade" target="_blank" rel="noopener">
+            <span class="material-symbols-rounded">open_in_new</span> LinkedIn
+          </a>
+          <a class="ripple inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2" href="https://github.com/sakharamg" target="_blank" rel="noopener">
+            <span class="material-symbols-rounded">code</span> GitHub
+          </a>
+        </div>
+      </div>
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-card min-w-[260px]">
+        <div class="text-sm text-slate-500">Status</div>
+        <div class="mt-1 font-medium">Open to: Applied Scientist / Research Engineer</div>
+        <div class="mt-2 text-sm text-slate-500">Last updated: Aug 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-sm flex items-center justify-between">
+      <span>© <span id="year"></span> Sakharam Gawade</span>
+      <a href="#top" class="ripple rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- JSON-LD (optional) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sakharam Gawade",
+    "jobTitle": "Research/Applied Scientist",
+    "email": "mailto:sakharam.gawade.dev@gmail.com",
+    "url": "https://sakharamg.github.io/",
+    "sameAs": [
+      "https://linkedin.com/in/sakharam-gawade",
+      "https://github.com/sakharamg"
+    ],
+    "knowsAbout": ["LLM Agents","GNNs","Multimodal AI","On-device AI","Pruning","Knowledge Distillation"]
+  }
+  </script>
+
+  <script>
+    // Dark mode toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    if (saved ? saved === 'dark' : media.matches) document.documentElement.classList.add('dark');
+    themeToggle?.addEventListener('click', () => {
+      const el = document.documentElement;
+      el.classList.toggle('dark');
+      localStorage.setItem('theme', el.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Copy email helper
+    document.getElementById('copyEmail')?.addEventListener('click', async () => {
+      const text = document.getElementById('emailText').textContent.trim();
+      try { await navigator.clipboard.writeText(text); } catch {}
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
